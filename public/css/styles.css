@@ -649,6 +649,7 @@ select:focus {
 
 .identity-box {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -665,6 +666,24 @@ select:focus {
   font-size: 0.8rem;
   padding: 5px 10px;
   cursor: pointer;
+}
+
+.switch-user-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--cream);
+  color: var(--espresso-deep);
+  border: 2px solid var(--espresso-deep);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.switch-user-btn:hover {
+  background: var(--vermilion);
+  color: var(--cream);
 }
 
 .layer-tabs {

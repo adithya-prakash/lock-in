@@ -69,9 +69,10 @@
 
       <!-- Join Existing Room Bar -->
       <form id="join-room-form" class="join-bar">
-        <label for="join-code-input" class="mono-label">GOT A 6-CHAR CODE?</label>
+        <label for="join-code-input" class="mono-label">GOT A 6-CHAR CODE? JOIN AS A PARTICIPANT</label>
         <div class="join-input-row">
-          <input id="join-code-input" type="text" maxlength="6" placeholder="E.G. HEAT42" autocomplete="off" />
+          <input id="join-code-input" type="text" maxlength="6" placeholder="CODE (E.G. HEAT42)" autocomplete="off" />
+          <input id="join-name-input" type="text" maxlength="32" placeholder="YOUR NAME" autocomplete="off" />
           <button type="submit" class="btn btn-cream-outline">ENTER ROOM</button>
         </div>
       </form>
@@ -97,6 +98,12 @@
               <button type="button" class="chip" data-title="Turf Match">Turf Match</button>
               <button type="button" class="chip" data-title="Hackathon Sprint">Hackathon Sprint</button>
             </div>
+          </div>
+
+          <!-- Optional Host Name -->
+          <div class="form-group">
+            <label for="host-name-input" class="field-label">YOUR NAME (OPTIONAL)</label>
+            <input id="host-name-input" type="text" maxlength="32" placeholder="e.g., Sudeep" autocomplete="off" />
           </div>
 
           <!-- Date Range: Start Date + 3 to 7 Days Selector -->
@@ -193,9 +200,12 @@
         <div class="grid-toolbar">
           <div class="identity-box">
             <span class="mono-label">YOU ARE:</span>
-            <button id="change-name-btn" class="name-tag-btn" title="Click to change your display name">
+            <button id="change-name-btn" class="name-tag-btn" title="Rename current user">
               <span id="current-user-name">Guest</span>
               <span class="edit-icon">✎</span>
+            </button>
+            <button id="switch-user-btn" type="button" class="switch-user-btn" title="Join or switch to another participant">
+              + SWITCH USER
             </button>
           </div>
 

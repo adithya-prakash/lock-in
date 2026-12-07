@@ -15,6 +15,7 @@
   // Landing elements
   const createRoomForm = document.getElementById('create-room-form');
   const eventTitleInput = document.getElementById('event-title');
+  const hostNameInput = document.getElementById('host-name-input');
   const presetChips = document.getElementById('preset-chips');
   const startDateInput = document.getElementById('start-date');
   const daysSelector = document.getElementById('days-selector');
@@ -23,6 +24,7 @@
   const durationSelector = document.getElementById('duration-selector');
   const joinRoomForm = document.getElementById('join-room-form');
   const joinCodeInput = document.getElementById('join-code-input');
+  const joinNameInput = document.getElementById('join-name-input');
 
   // Room header elements
   const backHomeBtn = document.getElementById('back-home-btn');
@@ -37,6 +39,7 @@
   // Toolbar & Grid elements
   const currentUserNameEl = document.getElementById('current-user-name');
   const changeNameBtn = document.getElementById('change-name-btn');
+  const switchUserBtn = document.getElementById('switch-user-btn');
   const layerTabs = document.querySelectorAll('.layer-tab');
   const paintBtns = document.querySelectorAll('.paint-btn');
   const availabilityGrid = document.getElementById('availability-grid');
@@ -79,12 +82,13 @@
   let wsReconnectTimer = null;
   let bc = null;
 
-  let participantId = localStorage.getItem('lockin_participant_id');
+  let participantId = sessionStorage.getItem('lockin_tab_participant_id');
   if (!participantId) {
     participantId = 'u_' + Math.random().toString(36).slice(2, 10);
-    localStorage.setItem('lockin_participant_id', participantId);
+    sessionStorage.setItem('lockin_tab_participant_id', participantId);
   }
-  let displayName = localStorage.getItem('lockin_display_name') || '';
+  let displayName = sessionStorage.getItem('lockin_tab_display_name') || '';
+  let nameModalMode = 'join'; // 'join' | 'rename' | 'switch'
 
   let activeLayer = 'unified'; // 'unified' | 'mine' | 'group'
   let paintMode = 1;           // 1 (Free) | 0.5 (If Needed) | 0 (Erase)
@@ -247,6 +251,12 @@
       }
 
       const dates = buildDateArray(startDateInput.value, selectedDays);
+      const hostNameVal = hostNameInput ? hostNameInput.value.trim().slice(0, 32) : '';
+      if (hostNameVal) {
+        displayName = hostNameVal;
+        sessionStorage.setItem('lockin_tab_display_name', displayName);
+      }
+
       try {
         const res = await fetch('/api/rooms', {
           method: 'POST',
@@ -265,6 +275,9 @@
         saveRoomLocal(room);
         history.pushState({}, '', `/r/${room.id}`);
         enterRoom(room);
+        if (displayName) {
+          syncMyAvailability();
+        }
         showToast(`ROOM ${room.id} FORGED! SHARE THE LINK.`);
       } catch (err) {
         showToast('Error creating room. Is the server running?');
@@ -277,6 +290,13 @@
       if (code.length < 4) {
         showToast('Enter a valid 6-character room code.');
         return;
+      }
+      const joinNameVal = joinNameInput ? joinNameInput.value.trim().slice(0, 32) : '';
+      if (joinNameVal) {
+        participantId = 'u_' + Math.random().toString(36).slice(2, 10);
+        sessionStorage.setItem('lockin_tab_participant_id', participantId);
+        displayName = joinNameVal;
+        sessionStorage.setItem('lockin_tab_display_name', displayName);
       }
       history.pushState({}, '', `/r/${code}`);
       loadRoom(code);
@@ -347,10 +367,28 @@
     connectWebSocket(room.id);
 
     if (!displayName) {
-      openNameModal();
+      openNameModal('join');
     } else {
+      // If joining via Landing "Join Room" bar with a name, check if that name already exists in room
+      const existing = findParticipantByName(displayName);
+      if (existing && existing.id !== participantId) {
+        participantId = existing.id;
+        sessionStorage.setItem('lockin_tab_participant_id', participantId);
+        mySlots = { ...existing.slots };
+        renderGrid();
+      } else if (!existing) {
+        syncMyAvailability();
+      }
       currentUserNameEl.textContent = displayName;
     }
+  }
+
+  function findParticipantByName(name) {
+    if (!currentRoom || !currentRoom.participants) return null;
+    const norm = name.trim().toLowerCase();
+    return Object.values(currentRoom.participants).find(
+      (p) => p.name && p.name.trim().toLowerCase() === norm
+    ) || null;
   }
 
   function connectWebSocket(roomCode) {
@@ -409,17 +447,35 @@
       showLanding();
     });
 
-    changeNameBtn.addEventListener('click', openNameModal);
+    changeNameBtn.addEventListener('click', () => openNameModal('rename'));
+    if (switchUserBtn) {
+      switchUserBtn.addEventListener('click', () => openNameModal('switch'));
+    }
 
     nameForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = displayNameInput.value.trim();
       if (!val) return;
-      displayName = val.slice(0, 32);
-      localStorage.setItem('lockin_display_name', displayName);
+      const newName = val.slice(0, 32);
+
+      if (nameModalMode === 'switch' || nameModalMode === 'join') {
+        const existing = findParticipantByName(newName);
+        if (existing) {
+          participantId = existing.id;
+          mySlots = { ...existing.slots };
+        } else {
+          participantId = 'u_' + Math.random().toString(36).slice(2, 10);
+          mySlots = {};
+        }
+        sessionStorage.setItem('lockin_tab_participant_id', participantId);
+      }
+
+      displayName = newName;
+      sessionStorage.setItem('lockin_tab_display_name', displayName);
       currentUserNameEl.textContent = displayName;
       nameModal.classList.add('hidden');
       syncMyAvailability();
+      renderGrid();
     });
 
     // Layer tabs
@@ -532,11 +588,18 @@
     });
   }
 
-  function openNameModal() {
+  function openNameModal(mode = 'join') {
+    nameModalMode = mode;
     if (currentRoom) {
       modalRoomCode.textContent = currentRoom.id;
     }
-    displayNameInput.value = displayName || '';
+    const modalHeading = nameModal.querySelector('.card-heading');
+    if (modalHeading) {
+      modalHeading.textContent =
+        mode === 'switch' ? 'JOIN / SWITCH USER' :
+        mode === 'rename' ? 'RENAME YOURSELF' : 'WHO ARE YOU?';
+    }
+    displayNameInput.value = mode === 'switch' ? '' : (displayName || '');
     nameModal.classList.remove('hidden');
     setTimeout(() => displayNameInput.focus(), 50);
   }
