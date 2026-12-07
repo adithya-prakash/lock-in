@@ -6,46 +6,48 @@ Styled with a bold retro-editorial hot-sauce packaging aesthetic (Warm Vintage C
 
 ---
 
-## Screenshots
+## Step-by-Step Workflow
 
-### Zero-Login Instant Room Creation
-![LOCK IN Landing Page](docs/screenshots/landing.png)
+### Step 1: Forge a Heatmap Room (Zero Login)
+Open the app, pick an event title (or click a 1-click preset chip like **Turf Match**, **Lab Prep**, **Project Sync**, or **Hackathon Sprint**), select a **3–7 day** range, daily time window, and target slot duration (`30 min`, `1 hr`, `1.5 hr`, `2 hr`), then click **FORGE ROOM LINK →**.
 
-### Interactive Drag-Paint Heatmap, Cell Inspector & Top 3 Optimal Slots
-![LOCK IN Room Heatmap](docs/screenshots/room-heatmap.png)
-
----
-
-## Features
-
-- **Zero-Login Room Creation:** Pick a title (or use 1-click presets like *Lab Prep*, *Project Sync*, *Turf Match*, *Hackathon Sprint*), choose a 3–7 day window, daily hours, and target slot duration (`30 min`, `1 hr`, `1.5 hr`, `2 hr`) to forge a shareable `/r/CODE` link and 6-character Room Code.
-- **1-Click Sharing:** Copy a ready-to-paste **WhatsApp Invite** or open the **QR Code Modal** (generated locally as SVG) for instant phone joining.
-- **Touch & Mouse Drag-Paint Grid:** Click or touch and drag smoothly across 30-minute blocks using **Paint Free (`1`)**, **If Needed (`0.5`)**, and **Erase (`0`)** modes.
-- **3-Tier Overlap Heat Scale:**
-  1. **WARM** — 1–2 people free
-  2. **HOT AS HELL** — Majority free
-  3. **LOCKED IN** — 100% overlap / Peak slot
-- **Cell Inspector & Participant Filters:** Hover or tap any block to see exact headcount (`Who's In`, `If Needed`, `Who's Out`). Click participant pills to isolate their schedule or toggle `★` (*Essential Person*) to require their availability.
-- **Top 3 Optimal Slots & `.ics` Calendar Export:** Automatically ranks the top 3 contiguous windows matching your target duration, lets the host **Finalize & Lock** the winning slot, **Copy Final Announcement**, and **Download `.ics`** (RFC 5545) calendar invites.
-- **Real-Time Multi-Device & Multi-Tab Sync:** Powered by WebSockets + REST API (`server.js`) alongside `BroadcastChannel` + `localStorage` fallback.
+![Step 1 — Room Creation](docs/screenshots/step1-create-room.png)
 
 ---
 
-## How to Use
+### Step 2: Enter Your Display Name (No Password or Email)
+Anyone opening the room link simply enters their **Display Name**. It is persisted in `localStorage` so they can return and edit their availability anytime without creating an account.
 
-1. **Create a Room:**
-   - Enter an **Event Title** (or click a preset chip).
-   - Pick your **Start Date**, **Days to Scan (3–7)**, **Daily Window**, and **Target Slot Duration**.
-   - Click **FORGE ROOM LINK →**.
-2. **Invite Your Group:**
-   - Click **Copy WhatsApp Invite** to paste the link and 6-character room code into your group chat, or click **QR Code** so people nearby can scan and join on their phones.
-   - *(Optional)* Click **⚡ Simulate Demo Crowd** in the header to populate 4 sample participants and watch the heatmap calculate live.
-3. **Paint Your Availability:**
-   - Enter your **Display Name** (saved locally—no password or email).
-   - Drag across the 30-minute grid cells to paint when you are **Free** or **If Needed (0.5)**.
-4. **Lock In & Export:**
-   - Check the **Top 3 Optimal Slots** leaderboard in the sidebar (mark key teammates with `★` if they are mandatory).
-   - Click **🔒 Finalize & Lock** on the winning slot, then click **Download .ics Invite** or **Copy Announcement**.
+![Step 2 — Display Name Modal](docs/screenshots/step2-display-name.png)
+
+---
+
+### Step 3: Share via WhatsApp Invite or Live QR Code
+Share the generated `/r/CODE` link and 6-character Room Code using **Copy WhatsApp Invite** (formatted ready to paste) or click **▣ QR CODE** so friends in the same room can scan and join instantly on their phones.
+
+![Step 3 — QR Code Invite Modal](docs/screenshots/step3-qr-invite.png)
+
+---
+
+### Step 4: Drag-Paint Availability & Watch the Heatmap Heat Up
+Click or touch and drag smoothly across 30-minute cells to paint **Free (`1`)**, **If Needed (`0.5`)**, or **Erase (`0`)**. The **3-Tier Overlap Heat Scale** (`WARM` → `HOT AS HELL` → `LOCKED IN`) updates in real time across all connected tabs and devices.
+*(Tip: Use **⚡ Simulate Demo Crowd** in the header to test with 4 realistic staggered schedules immediately.)*
+
+![Step 4 — Drag-Paint and Group Heatmap](docs/screenshots/step4-heatmap-paint.png)
+
+---
+
+### Step 5: Inspect Any Block & Filter Essential Teammates
+Hover or tap any 30-minute block to view the **Cell Inspector** breakdown (**Exact Count**, **Who's In**, **If Needed**, and **Who's Out**). Click any participant pill to highlight only their schedule, or toggle **★** to mark them as an **Essential Person** required for the winning slot.
+
+![Step 5 — Cell Inspector and Essential Filter](docs/screenshots/step5-inspector-filter.png)
+
+---
+
+### Step 6: Finalize, Lock In & Export `.ics` Calendar Invite
+The **Top 3 Optimal Slots** engine automatically ranks contiguous windows matching your target duration. Click **🔒 Finalize & Lock** on the winning slot to reveal the **LOCKED IN!** banner, then **Download `.ics` Invite** (RFC 5545) or **Copy Announcement** for WhatsApp/Discord.
+
+![Step 6 — Finalize and Export](docs/screenshots/step6-locked-export.png)
 
 ---
 
@@ -71,7 +73,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 lock-in/
 ├── server.js              # Express + WebSocket server, JSON persistence, local SVG QR endpoint
 ├── package.json
-├── docs/screenshots/      # README screenshots
+├── docs/screenshots/      # Step-by-step workflow screenshots
 └── public/
     ├── index.html         # Landing split-panel & Room bento-grid views
     ├── css/styles.css     # Retro-editorial design system & responsive grid styles
