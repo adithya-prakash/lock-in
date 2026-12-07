@@ -29,6 +29,7 @@
           </svg>
         </div>
         <div class="edition-tag">ZERO-LOGIN SCHEDULER // EST. 2026</div>
+        <button id="landing-about-btn" type="button" class="about-pill-btn">ⓘ ABOUT</button>
       </div>
 
       <div class="hero-copy">
@@ -180,6 +181,9 @@
       </div>
 
       <div class="header-actions">
+        <button id="room-about-btn" class="btn btn-cream-outline-dark">
+          ⓘ ABOUT
+        </button>
         <button id="simulate-demo-btn" class="btn btn-terracotta">
           ⚡ SIMULATE DEMO CROWD
         </button>
@@ -336,6 +340,56 @@
         <button id="qr-copy-url-btn" class="btn btn-espresso btn-sm">COPY</button>
       </div>
       <button id="close-qr-btn" class="btn btn-primary btn-full">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- ABOUT MODAL (Hot-Sauce Back-Label Editorial Style) -->
+  <div id="about-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-about">
+      <div class="card-stamp">
+        <span>BATCH NO. 2026 // SMALL-BATCH SCHEDULER</span>
+        <span>100% ZERO-LOGIN</span>
+      </div>
+
+      <div class="about-hero-row">
+        <div class="about-hex-mini" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="64" height="64">
+            <polygon points="60,4 110,32 110,88 60,116 10,88 10,32" fill="#5C2E27" stroke="#3D1C17" stroke-width="5"/>
+            <path d="M64 32 L46 62 L60 62 L52 88 L74 56 L60 56 Z" fill="#DC3B1E" stroke="#EFE6D8" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="card-heading about-title">ABOUT LOCK IN</h2>
+          <p class="about-tagline">BUILT TO END 80-MESSAGE WHATSAPP THREADS FOR GOOD.</p>
+        </div>
+      </div>
+
+      <p class="about-lead">
+        Whether it's a <strong>Robotics Lab Prep</strong>, <strong>Project Sync</strong>, <strong>Hackathon Sprint</strong>, or <strong>7v7 Turf Match</strong>, coordinating 5+ schedules over chat is broken. <strong>LOCK IN</strong> turns everyone's free time into one live, tactile heatmap and mathematically picks the exact window where your crew overlaps.
+      </p>
+
+      <div class="about-ingredients">
+        <div class="ingredient-card">
+          <span class="ing-num">01 // ZERO FRICTION</span>
+          <h4>NO ACCOUNTS</h4>
+          <p>Forge a 6-char room code, copy the WhatsApp invite or flash the local QR code. Friends type their name and paint in 10 seconds.</p>
+        </div>
+        <div class="ingredient-card">
+          <span class="ing-num">02 // TOUCH & MOUSE</h4>
+          <h4>DRAG-PAINT UX</h4>
+          <p>Glide across 30-min blocks to mark <strong>Free (1.0)</strong> or <strong>If Needed (0.5)</strong>. Syncs live via WebSockets &amp; BroadcastChannel.</p>
+        </div>
+        <div class="ingredient-card">
+          <span class="ing-num">03 // INTERSECTION</h4>
+          <h4>LOCK &amp; EXPORT</h4>
+          <p>Ranks the Top 3 contiguous slots, enforces <strong>★ Essential</strong> teammates, and exports an RFC 5545 <code>.ics</code> calendar invite.</p>
+        </div>
+      </div>
+
+      <div class="about-footer-bar">
+        <span class="mono-label">STACK: NODE.JS • EXPRESS • WS • VANILLA JS</span>
+        <button id="close-about-btn" class="btn btn-primary">GOT IT, LET'S LOCK IN →</button>
+      </div>
     </div>
   </div>
 

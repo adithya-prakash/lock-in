@@ -1239,6 +1239,129 @@ select:focus {
   font-size: 0.76rem;
 }
 
+/* About Triggers & Editorial Modal */
+.about-pill-btn {
+  margin-left: auto;
+  background: var(--espresso-deep);
+  color: var(--cream);
+  border: 2px solid var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 6px 11px;
+  cursor: pointer;
+}
+
+.about-pill-btn:hover {
+  background: var(--vermilion);
+}
+
+.btn-cream-outline-dark {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid var(--cream);
+}
+
+.btn-cream-outline-dark:hover {
+  background: var(--cream);
+  color: var(--espresso-deep);
+}
+
+.modal-about {
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.about-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.about-hex-mini {
+  flex-shrink: 0;
+}
+
+.about-title {
+  margin-bottom: 4px;
+}
+
+.about-tagline {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+}
+
+.about-lead {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--espresso-deep);
+  margin: 0 0 18px 0;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--espresso);
+}
+
+.about-ingredients {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ingredient-card {
+  background: #FFFBF4;
+  border: 2px solid var(--espresso-deep);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ing-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--vermilion);
+  letter-spacing: 0.08em;
+}
+
+.ingredient-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--espresso-deep);
+  letter-spacing: 0.02em;
+}
+
+.ingredient-card p {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--espresso);
+}
+
+.about-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 2px solid var(--espresso-deep);
+}
+
+@media (max-width: 700px) {
+  .about-ingredients {
+    grid-template-columns: 1fr;
+  }
+}
+
 .toast {
   position: fixed;
   bottom: 22px;

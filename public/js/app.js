@@ -72,6 +72,10 @@
   const qrShareUrl = document.getElementById('qr-share-url');
   const qrCopyUrlBtn = document.getElementById('qr-copy-url-btn');
   const closeQrBtn = document.getElementById('close-qr-btn');
+  const aboutModal = document.getElementById('about-modal');
+  const landingAboutBtn = document.getElementById('landing-about-btn');
+  const roomAboutBtn = document.getElementById('room-about-btn');
+  const closeAboutBtn = document.getElementById('close-about-btn');
   const toastEl = document.getElementById('toast');
 
   // --- App State ---
@@ -548,6 +552,18 @@
     qrCopyUrlBtn.addEventListener('click', () => {
       copyText(qrShareUrl.value, 'ROOM LINK COPIED!');
     });
+
+    // About Modal
+    const openAbout = () => aboutModal && aboutModal.classList.remove('hidden');
+    const closeAbout = () => aboutModal && aboutModal.classList.add('hidden');
+    if (landingAboutBtn) landingAboutBtn.addEventListener('click', openAbout);
+    if (roomAboutBtn) roomAboutBtn.addEventListener('click', openAbout);
+    if (closeAboutBtn) closeAboutBtn.addEventListener('click', closeAbout);
+    if (aboutModal) {
+      aboutModal.addEventListener('click', (e) => {
+        if (e.target === aboutModal) closeAbout();
+      });
+    }
 
     // Locked slot actions
     unlockSlotBtn.addEventListener('click', () => lockSlot(null));
