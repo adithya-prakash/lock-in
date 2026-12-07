@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LOCK IN — Group Availability Heatmap & Best-Slot Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       VIEW 1: ZERO-LOGIN INSTANT ROOM CREATION (LANDING VIEW)
+       ========================================================= -->
+  <main id="landing-view" class="landing-split">
+    <!-- Left Split Panel: Deep Espresso (#5C2E27) -->
+    <section class="landing-left">
+      <div class="brand-top">
+        <div class="hex-emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="hex-svg">
+            <polygon points="60,4 110,32 110,88 60,116 10,88 10,32" fill="#EFE6D8" stroke="#3D1C17" stroke-width="5"/>
+            <polygon points="60,12 102,36 102,84 60,108 18,84 18,36" fill="none" stroke="#DC3B1E" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <!-- Minimal Line-Art Alarm Clock + Lightning Bolt -->
+            <circle cx="60" cy="63" r="24" fill="none" stroke="#3D1C17" stroke-width="4.5"/>
+            <path d="M36 37 L45 30 M84 37 L75 30" stroke="#3D1C17" stroke-width="5" stroke-linecap="square"/>
+            <path d="M43 87 L37 94 M77 87 L83 94" stroke="#3D1C17" stroke-width="4.5" stroke-linecap="square"/>
+            <path d="M63 47 L53 64 L62 64 L57 79 L69 60 L60 60 Z" fill="#DC3B1E" stroke="#3D1C17" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="edition-tag">ZERO-LOGIN SCHEDULER // EST. 2026</div>
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="hero-title">LOCK IN</h1>
+        <p class="hero-subtitle">KILL THE GROUP-CHAT BACK-AND-FORTH. FIND THE EXACT WINDOW WHERE EVERYONE OVERLAPS.</p>
+      </div>
+
+      <!-- Signature 3-Tier Spice-Level Overlap Heat Scale -->
+      <div class="spice-gauge-card">
+        <div class="spice-gauge-header">
+          <span class="mono-label">OVERLAP HEAT SCALE</span>
+          <span class="mono-badge">SCOVILLE INDEX</span>
+        </div>
+        <div class="spice-tiers">
+          <div class="spice-tier tier-warm">
+            <span class="tier-swatch"></span>
+            <div class="tier-text">
+              <strong>1. WARM</strong>
+              <span>1–2 people free</span>
+            </div>
+          </div>
+          <div class="spice-tier tier-hot">
+            <span class="tier-swatch"></span>
+            <div class="tier-text">
+              <strong>2. HOT AS HELL</strong>
+              <span>Majority free</span>
+            </div>
+          </div>
+          <div class="spice-tier tier-locked">
+            <span class="tier-swatch"></span>
+            <div class="tier-text">
+              <strong>3. LOCKED IN</strong>
+              <span>100% overlap / Peak slot</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Join Existing Room Bar -->
+      <form id="join-room-form" class="join-bar">
+        <label for="join-code-input" class="mono-label">GOT A 6-CHAR CODE?</label>
+        <div class="join-input-row">
+          <input id="join-code-input" type="text" maxlength="6" placeholder="E.G. HEAT42" autocomplete="off" />
+          <button type="submit" class="btn btn-cream-outline">ENTER ROOM</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Split Panel: Fiery Vermilion (#DC3B1E) housing Warm Cream Card -->
+    <section class="landing-right">
+      <div class="create-card">
+        <div class="card-stamp">
+          <span>NEW SESSION</span>
+          <span>NO SIGNUP REQUIRED</span>
+        </div>
+        <h2 class="card-heading">FORGE A HEATMAP ROOM</h2>
+
+        <form id="create-room-form" class="create-form">
+          <!-- Event Title + Preset Chips -->
+          <div class="form-group">
+            <label for="event-title" class="field-label">EVENT TITLE</label>
+            <input id="event-title" type="text" required maxlength="80" placeholder="e.g., Robotics Lab Prep or Turf 7v7" />
+            <div class="preset-chips" id="preset-chips">
+              <button type="button" class="chip" data-title="Lab Prep">Lab Prep</button>
+              <button type="button" class="chip" data-title="Project Sync">Project Sync</button>
+              <button type="button" class="chip" data-title="Turf Match">Turf Match</button>
+              <button type="button" class="chip" data-title="Hackathon Sprint">Hackathon Sprint</button>
+            </div>
+          </div>
+
+          <!-- Date Range: Start Date + 3 to 7 Days Selector -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="start-date" class="field-label">START DATE</label>
+              <input id="start-date" type="date" required />
+            </div>
+            <div class="form-group">
+              <label class="field-label">DAYS TO SCAN (3–7)</label>
+              <div class="segmented-control" id="days-selector">
+                <button type="button" class="seg-btn" data-days="3">3D</button>
+                <button type="button" class="seg-btn" data-days="4">4D</button>
+                <button type="button" class="seg-btn active" data-days="5">5D</button>
+                <button type="button" class="seg-btn" data-days="6">6D</button>
+                <button type="button" class="seg-btn" data-days="7">7D</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Window -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="start-hour" class="field-label">WINDOW START</label>
+              <select id="start-hour"></select>
+            </div>
+            <div class="form-group">
+              <label for="end-hour" class="field-label">WINDOW END</label>
+              <select id="end-hour"></select>
+            </div>
+          </div>
+
+          <!-- Slot Duration Target -->
+          <div class="form-group">
+            <label class="field-label">TARGET SLOT DURATION</label>
+            <div class="segmented-control" id="duration-selector">
+              <button type="button" class="seg-btn" data-duration="30">30 MIN</button>
+              <button type="button" class="seg-btn active" data-duration="60">1 HR</button>
+              <button type="button" class="seg-btn" data-duration="90">1.5 HR</button>
+              <button type="button" class="seg-btn" data-duration="120">2 HR</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-forge">
+            <span>FORGE ROOM LINK</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: ROOM WORKSPACE (BENTO-GRID HEATMAP & SLOT FINDER)
+       ========================================================= -->
+  <div id="room-view" class="room-shell hidden">
+    <!-- Top Editorial Header -->
+    <header class="room-header">
+      <div class="header-left">
+        <button id="back-home-btn" class="hex-mini-btn" title="Back to Home">
+          <svg viewBox="0 0 60 60" width="38" height="38">
+            <polygon points="30,2 56,17 56,43 30,58 4,43 4,17" fill="#EFE6D8" stroke="#3D1C17" stroke-width="3"/>
+            <path d="M32 18 L24 31 L31 31 L27 42 L37 28 L30 28 Z" fill="#DC3B1E" stroke="#3D1C17" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <div class="room-title-block">
+          <div class="room-meta-row">
+            <span class="code-badge" id="room-code-badge">CODE: ------</span>
+            <span class="duration-badge" id="room-duration-badge">TARGET: 1 HR</span>
+            <span class="sync-pill" id="sync-status-pill">● LIVE SYNC</span>
+          </div>
+          <h1 id="room-title-display" class="room-title">LOADING ROOM...</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="simulate-demo-btn" class="btn btn-terracotta">
+          ⚡ SIMULATE DEMO CROWD
+        </button>
+        <button id="copy-whatsapp-btn" class="btn btn-cream">
+          📋 COPY WHATSAPP INVITE
+        </button>
+        <button id="show-qr-btn" class="btn btn-espresso">
+          ▣ QR CODE
+        </button>
+      </div>
+    </header>
+
+    <!-- Bento Grid Body -->
+    <div class="bento-grid">
+      <!-- LEFT / MAIN COLUMN: Interactive Controls + Drag-Paint Availability Grid -->
+      <section class="bento-panel grid-panel">
+        <!-- Toolbar: Identity + Paint Mode + Layer Switch -->
+        <div class="grid-toolbar">
+          <div class="identity-box">
+            <span class="mono-label">YOU ARE:</span>
+            <button id="change-name-btn" class="name-tag-btn" title="Click to change your display name">
+              <span id="current-user-name">Guest</span>
+              <span class="edit-icon">✎</span>
+            </button>
+          </div>
+
+          <div class="layer-tabs" role="tablist">
+            <button type="button" id="layer-unified-btn" class="layer-tab active" data-layer="unified">
+              HEATMAP + MY SLOTS
+            </button>
+            <button type="button" id="layer-mine-btn" class="layer-tab" data-layer="mine">
+              MY AVAILABILITY ONLY
+            </button>
+            <button type="button" id="layer-group-btn" class="layer-tab" data-layer="group">
+              PURE GROUP HEATMAP
+            </button>
+          </div>
+
+          <div class="paint-modes">
+            <button type="button" id="mode-free-btn" class="paint-btn active" data-mode="1">
+              <span class="dot dot-free"></span> PAINT FREE
+            </button>
+            <button type="button" id="mode-maybe-btn" class="paint-btn" data-mode="0.5">
+              <span class="dot dot-maybe"></span> IF NEEDED (0.5)
+            </button>
+            <button type="button" id="mode-erase-btn" class="paint-btn" data-mode="0">
+              <span class="dot dot-erase"></span> ERASE
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Heat Scale Legend -->
+        <div class="inline-heat-legend">
+          <span class="mono-label">HEAT SCALE:</span>
+          <span class="legend-chip chip-warm"><i class="swatch"></i> WARM (1–2)</span>
+          <span class="legend-chip chip-hot"><i class="swatch"></i> HOT AS HELL (MAJORITY)</span>
+          <span class="legend-chip chip-locked"><i class="swatch"></i> LOCKED IN (100% PEAK)</span>
+          <span class="legend-tip">DRAG ACROSS CELLS TO PAINT • HOVER/TAP TO INSPECT</span>
+        </div>
+
+        <!-- Interactive Drag-Paint Grid Container -->
+        <div class="grid-scroll-wrap">
+          <div id="availability-grid" class="availability-grid" role="grid">
+            <!-- Dynamically rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: Inspector + Participants + Top 3 Optimal Slots Winner Card -->
+      <aside class="bento-sidebar">
+        <!-- 1. TOP 3 OPTIMAL SLOTS / LOCKED IN WINNER CARD -->
+        <section class="bento-panel winner-panel">
+          <div class="panel-header panel-header-fire">
+            <h2>🔥 TOP 3 OPTIMAL SLOTS</h2>
+            <span class="mono-badge-dark" id="target-duration-pill">1 HR WINDOW</span>
+          </div>
+
+          <!-- Locked Banner (shown when host finalizes a slot) -->
+          <div id="locked-banner" class="locked-banner hidden">
+            <div class="locked-stamp">LOCKED IN!</div>
+            <div id="locked-slot-details" class="locked-details"></div>
+            <div class="locked-actions">
+              <button id="download-ics-btn" class="btn btn-cream btn-sm">📅 DOWNLOAD .ICS INVITE</button>
+              <button id="copy-announcement-btn" class="btn btn-espresso btn-sm">📣 COPY ANNOUNCEMENT</button>
+              <button id="unlock-slot-btn" class="btn btn-link-dark">Unlock</button>
+            </div>
+          </div>
+
+          <div id="leaderboard-list" class="leaderboard-list">
+            <!-- Dynamically populated Top 3 slots -->
+          </div>
+
+          <div id="export-fallback-actions" class="export-footer hidden">
+            <button id="quick-ics-btn" class="btn btn-espresso btn-full">📅 EXPORT #1 SLOT TO .ICS</button>
+          </div>
+        </section>
+
+        <!-- 2. SLOT BREAKDOWN INSPECTOR (Hover/Tap any cell) -->
+        <section class="bento-panel inspector-panel">
+          <div class="panel-header">
+            <h3>CELL INSPECTOR</h3>
+            <span id="inspector-time" class="mono-label">TAP OR HOVER A SLOT</span>
+          </div>
+          <div id="inspector-body" class="inspector-body">
+            <p class="inspector-empty">Move your pointer over or tap any 30-minute block to see exact headcount, who's in, and who's out.</p>
+          </div>
+        </section>
+
+        <!-- 3. PARTICIPANTS & ESSENTIAL FILTER PILLS -->
+        <section class="bento-panel participants-panel">
+          <div class="panel-header">
+            <h3>CROWD (<span id="participant-count">0</span>)</h3>
+            <span class="mono-label">CLICK TO FILTER • ★ = ESSENTIAL</span>
+          </div>
+          <div id="participants-list" class="participants-list">
+            <!-- Dynamically rendered participant pills -->
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALS: DISPLAY NAME PROMPT & QR CODE MODAL
+       ========================================================= -->
+  <div id="name-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="card-stamp">
+        <span>JOINING ROOM</span>
+        <span id="modal-room-code">------</span>
+      </div>
+      <h2 class="card-heading">WHO ARE YOU?</h2>
+      <p class="modal-desc">Zero login required. Enter your display name to paint your availability.</p>
+      <form id="name-form">
+        <input id="display-name-input" type="text" required maxlength="32" placeholder="e.g., Sudeep" autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-full">ENTER & PAINT SLOTS →</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-qr">
+      <div class="card-stamp">
+        <span>SCAN TO JOIN</span>
+        <span id="qr-room-code">------</span>
+      </div>
+      <h2 class="card-heading">INSTANT PHONE SYNC</h2>
+      <div id="qr-svg-container" class="qr-box"></div>
+      <div class="qr-url-box">
+        <input id="qr-share-url" type="text" readonly />
+        <button id="qr-copy-url-btn" class="btn btn-espresso btn-sm">COPY</button>
+      </div>
+      <button id="close-qr-btn" class="btn btn-primary btn-full">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
